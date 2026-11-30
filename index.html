@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Geolocalización Consciente PWA</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1> Geolocalización Consciente</h1>
+      <span id="estado-permiso" class="pill">Permiso: verificando...</span>
+    </header>
+
+    <!-- Acción inicial no invasiva -->
+    <section class="card">
+      <p class="intro">
+        Detecta tu ubicación actual para registrar tu zona de cobertura y evaluar la precisión del hardware de tu dispositivo.
+      </p>
+      <button id="btn-iniciar-flujo" class="btn-primary"> Obtener Mi Ubicación</button>
+    </section>
+
+    <!-- Paso 1: Tarjeta de Pre-Permiso (UX Ética) -->
+    <section id="tarjeta-prepermiso" class="card card-etica" hidden>
+      <h2> Antes de continuar</h2>
+      <p>
+        Necesitamos acceder a tu ubicación únicamente para mostrar tus coordenadas en pantalla y medir el margen de precisión de tu dispositivo. <strong>Tu posición no se rastrea ni se envía a terceros.</strong>
+      </p>
+      <div class="btn-group">
+        <button id="btn-autorizar-geo" class="btn-success">Permitir y Localizar</button>
+        <button id="btn-rechazar-prepermiso" class="btn-secondary">Prefiero elegir mi zona manualmente</button>
+      </div>
+    </section>
+
+    <!-- Diagnóstico de Coordenadas y Precisión -->
+    <section id="panel-resultado" class="card" hidden>
+      <h2> Diagnóstico de Ubicación</h2>
+      <div id="badge-precision" class="precision-box"></div>
+      <ul class="datos-lista">
+        <li><strong>Origen:</strong> <span id="dato-origen">-</span></li>
+        <li><strong>Latitud:</strong> <span id="dato-lat">-</span></li>
+        <li><strong>Longitud:</strong> <span id="dato-lng">-</span></li>
+        <li><strong>Margen de error (accuracy):</strong> <span id="dato-acc">-</span></li>
+      </ul>
+    </section>
+
+    <!-- Plan B Obligatorio: Selector Manual de Zona -->
+    <section id="panel-plan-b" class="card card-planb" hidden>
+      <h2> Plan B: Selección Manual de Zona</h2>
+      <p id="motivo-plan-b" class="texto-alerta"></p>
+      <label for="select-zona">Selecciona tu ubicación aproximada:</label>
+      <select id="select-zona">
+        <option value="">-- Elige una zona --</option>
+        <option value="18.8122,-99.1825,Campus Universitario / Emiliano Zapata">Emiliano Zapata, Morelos (Campus)</option>
+        <option value="18.9242,-99.2216,Cuernavaca Centro">Cuernavaca Centro, Morelos</option>
+        <option value="18.8814,-99.1778,Jiutepec Zona Industrial">Jiutepec, Morelos</option>
+        <option value="19.4326,-99.1332,Ciudad de México Centro">Ciudad de México (CDMX)</option>
+      </select>
+      <button id="btn-confirmar-zona" class="btn-primary">Usar Zona Seleccionada</button>
+    </section>
+  </main>
+
+  <!-- Cargar primero el módulo geo-helper.js y luego app.js -->
+  <script src="./geo-helper.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

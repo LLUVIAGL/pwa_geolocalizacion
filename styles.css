@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+  margin: 0;
+  padding: 1rem;
+}
+.container { max-width: 540px; margin: 0 auto; }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+h1 { font-size: 1.2rem; margin: 0; }
+h2 { font-size: 1.05rem; margin-top: 0; }
+.pill {
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.card {
+  background: #1e293b;
+  padding: 1.1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.card-etica { border: 1px solid #38bdf8; background: #0c4a6e; }
+.card-planb { border: 1px solid #f59e0b; background: #451a03; }
+.btn-group { display: flex; flex-direction: column; gap: 0.6rem; }
+button, select {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+select { background: #0f172a; color: #f8fafc; border: 1px solid #475569; margin: 0.6rem 0; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: #38bdf8; color: #0f172a; }
+.btn-success { background: #10b981; color: #022c22; }
+.btn-secondary { background: #475569; color: #f8fafc; }
+.precision-box {
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+}
+.badge-alta { background: #064e3b; border-left: 4px solid #10b981; }
+.badge-media { background: #78350f; border-left: 4px solid #f59e0b; }
+.badge-baja { background: #7f1d1d; border-left: 4px solid #ef4444; }
+.datos-lista { list-style: none; padding: 0; margin: 0 0 0.8rem 0; }
+.datos-lista li { padding: 0.35rem 0; border-bottom: 1px solid #334155; }
+.link-mapa { color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+.texto-alerta { color: #fde68a; font-size: 0.9rem; }
