@@ -15,19 +15,18 @@
       <span id="estado-permiso" class="pill">Permiso: verificando...</span>
     </header>
 
-    <!-- Acción inicial no invasiva -->
     <section class="card">
       <p class="intro">
-        Detecta tu ubicación actual para registrar tu zona de cobertura y evaluar la precisión del hardware de tu dispositivo.
+        Detecta tu ubicación actual para mostrar tu latitud, longitud y evaluar la precisión del hardware de tu dispositivo.
       </p>
-      <button id="btn-iniciar-flujo" class="btn-primary"> Obtener Mi Ubicación</button>
+      <button id="btn-iniciar-flujo" class="btn-primary">🧭 Obtener Mi Ubicación</button>
     </section>
 
     <!-- Paso 1: Tarjeta de Pre-Permiso (UX Ética) -->
     <section id="tarjeta-prepermiso" class="card card-etica" hidden>
       <h2> Antes de continuar</h2>
       <p>
-        Necesitamos acceder a tu ubicación únicamente para mostrar tus coordenadas en pantalla y medir el margen de precisión de tu dispositivo. <strong>Tu posición no se rastrea ni se envía a terceros.</strong>
+        Necesitamos acceder a tu ubicación únicamente para mostrar tu latitud, longitud y precisión en pantalla. <strong>Tu posición no se envía a terceros.</strong>
       </p>
       <div class="btn-group">
         <button id="btn-autorizar-geo" class="btn-success">Permitir y Localizar</button>
@@ -35,7 +34,7 @@
       </div>
     </section>
 
-    <!-- Diagnóstico de Coordenadas y Precisión -->
+    <!-- Diagnóstico de Coordenadas y Precisión (Sin enlace a mapa) -->
     <section id="panel-resultado" class="card" hidden>
       <h2> Diagnóstico de Ubicación</h2>
       <div id="badge-precision" class="precision-box"></div>
@@ -54,16 +53,15 @@
       <label for="select-zona">Selecciona tu ubicación aproximada:</label>
       <select id="select-zona">
         <option value="">-- Elige una zona --</option>
-        <option value="18.8122,-99.1825,Campus Universitario / Emiliano Zapata">Emiliano Zapata, Morelos (Campus)</option>
+        <option value="18.8122,-99.1825,Emiliano Zapata / Campus">Emiliano Zapata, Morelos (Campus)</option>
+        <option value="18.8505,-99.2236,Temixco Centro">Temixco Centro, Morelos</option>
         <option value="18.9242,-99.2216,Cuernavaca Centro">Cuernavaca Centro, Morelos</option>
-        <option value="18.8814,-99.1778,Jiutepec Zona Industrial">Jiutepec, Morelos</option>
-        <option value="19.4326,-99.1332,Ciudad de México Centro">Ciudad de México (CDMX)</option>
+        <option value="18.8814,-99.1778,Jiutepec">Jiutepec, Morelos</option>
       </select>
       <button id="btn-confirmar-zona" class="btn-primary">Usar Zona Seleccionada</button>
     </section>
   </main>
 
-  <!-- Cargar primero el módulo geo-helper.js y luego app.js -->
   <script src="./geo-helper.js"></script>
   <script src="./app.js"></script>
 </body>
