@@ -18,7 +18,7 @@ const datoOrigen = document.getElementById('dato-origen');
 const datoLat = document.getElementById('dato-lat');
 const datoLng = document.getElementById('dato-lng');
 const datoAcc = document.getElementById('dato-acc');
-const enlaceMapa = document.getElementById('enlace-mapa');
+
 
 const panelPlanB = document.getElementById('panel-plan-b');
 const motivoPlanB = document.getElementById('motivo-plan-b');
