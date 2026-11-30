@@ -80,7 +80,7 @@ btnRechazarPrepermiso.addEventListener('click', () => {
 
 function ejecutarLocalizacion() {
   btnIniciarFlujo.disabled = true;
-  btnIniciarFlujo.textContent = '⏳ Obteniendo coordenadas...';
+  btnIniciarFlujo.textContent = ' Obteniendo coordenadas...';
 
   obtenerUbicacionActual()
     .then((ubicacion) => {
@@ -91,7 +91,7 @@ function ejecutarLocalizacion() {
     })
     .finally(() => {
       btnIniciarFlujo.disabled = false;
-      btnIniciarFlujo.textContent = '🧭 Obtener Mi Ubicación';
+      btnIniciarFlujo.textContent = ' Obtener Mi Ubicación';
       refrescarBadgePermiso();
     });
 }
